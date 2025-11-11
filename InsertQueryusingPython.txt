@@ -1,0 +1,15 @@
+import pyodbc 
+conn = pyodbc.connect('Driver={SQL Server};'
+                      'Server=COREI5\SQLEXPRESS;'
+                      'Database=Voting System;'
+                      'Trusted_Connection=yes;')
+
+cursor = conn.cursor()
+
+cursor.execute('''
+                INSERT INTO Voting System.dbo.Student(StdId,Name,Email)
+                VALUES
+                (FIF18ADCS0013,'Sania','sania123@gmail.com'),
+                
+                ''')
+conn.commit()

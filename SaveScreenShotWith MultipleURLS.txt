@@ -1,0 +1,15 @@
+import pandas as pd
+import time
+import re
+from slugify import slugify
+
+from html2image import Html2Image
+
+hti = Html2Image()
+
+df = pd.read_csv("clippings.csv")
+
+for clipping in df.itertuples():
+    clipping = clipping[1]
+    fileName = slugify(clipping).replace("-html","").replace("www-","").replace("https-","")
+    output = hti.screenshot(url=clipping,save_as=f"{fileName}.png")
